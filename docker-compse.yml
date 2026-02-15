@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  archestra:
+    image: archestra/platform
+    ports:
+      - "3000:3000"
+      - "9000:9000"
+    environment:
+      - ARCHESTRA_DATABASE_URL=postgresql://user:password@host:5432/archestra
+      - ARCHESTRA_Global_TOOL_POLICY=restrictive
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - archestra_data:/app/data
+
+volumes:
+  archestra_data:
